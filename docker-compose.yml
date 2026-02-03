@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: franco_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: franco
+      POSTGRES_PASSWORD: franco
+      POSTGRES_DB: franco_payroll
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./apps/backend
+    container_name: franco_backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./apps/backend:/app
+    environment:
+      - DATABASE_URL=postgresql://franco:franco@postgres:5432/franco_payroll
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:
